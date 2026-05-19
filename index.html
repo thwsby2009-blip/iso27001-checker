@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="zh-Hant">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>ISO 27001 檢查工具</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">ISO/IEC 27001:2022</p>
+        <h1>資訊安全管理制度檢查工具</h1>
+      </div>
+      <div class="actions">
+        <button id="sampleBtn" type="button" class="ghost">載入範例</button>
+        <button id="resetBtn" type="button" class="ghost">清空</button>
+        <button id="exportBtn" type="button" class="primary">匯出報告</button>
+      </div>
+    </header>
+
+    <main class="layout">
+      <aside class="sidebar" aria-label="檢查設定">
+        <section class="panel">
+          <h2>組織資料</h2>
+          <label>
+            組織名稱
+            <input id="orgName" type="text" placeholder="例如：Acme Taiwan" />
+          </label>
+          <label>
+            檢查範圍
+            <textarea id="scope" rows="4" placeholder="例如：台北辦公室、雲端 SaaS 平台、客服與維運流程"></textarea>
+          </label>
+          <label>
+            稽核日期
+            <input id="auditDate" type="date" />
+          </label>
+        </section>
+
+        <section class="panel">
+          <h2>篩選</h2>
+          <label>
+            控制領域
+            <select id="domainFilter">
+              <option value="all">全部</option>
+            </select>
+          </label>
+          <label>
+            狀態
+            <select id="statusFilter">
+              <option value="all">全部</option>
+              <option value="符合">符合</option>
+              <option value="部分符合">部分符合</option>
+              <option value="不符合">不符合</option>
+              <option value="不適用">不適用</option>
+              <option value="未檢查">未檢查</option>
+            </select>
+          </label>
+          <label>
+            搜尋
+            <input id="searchInput" type="search" placeholder="控制項、關鍵字、備註" />
+          </label>
+        </section>
+
+        <section class="panel scorecard">
+          <h2>整體成熟度</h2>
+          <div class="score">
+            <strong id="scoreValue">0%</strong>
+            <span id="scoreLabel">尚未開始</span>
+          </div>
+          <div class="bar" aria-hidden="true"><span id="scoreBar"></span></div>
+          <dl>
+            <div><dt>已檢查</dt><dd id="checkedCount">0</dd></div>
+            <div><dt>待改善</dt><dd id="gapCount">0</dd></div>
+            <div><dt>高風險</dt><dd id="highRiskCount">0</dd></div>
+          </dl>
+        </section>
+      </aside>
+
+      <section class="workspace">
+        <div class="tabs" role="tablist" aria-label="檢查視圖">
+          <button class="tab active" type="button" data-view="controls">控制項檢查</button>
+          <button class="tab" type="button" data-view="summary">差距摘要</button>
+          <button class="tab" type="button" data-view="report">報告預覽</button>
+        </div>
+
+        <section id="controlsView" class="view active" aria-label="控制項檢查">
+          <div id="controlsList" class="controls-list"></div>
+        </section>
+
+        <section id="summaryView" class="view" aria-label="差距摘要">
+          <div class="summary-grid">
+            <section class="panel">
+              <h2>優先改善項目</h2>
+              <div id="priorityList" class="priority-list"></div>
+            </section>
+            <section class="panel">
+              <h2>領域成熟度</h2>
+              <div id="domainScores" class="domain-scores"></div>
+            </section>
+          </div>
+        </section>
+
+        <section id="reportView" class="view" aria-label="報告預覽">
+          <article id="reportOutput" class="report"></article>
+        </section>
+      </section>
+    </main>
+
+    <template id="controlTemplate">
+      <article class="control-card">
+        <div class="control-head">
+          <div>
+            <p class="control-domain"></p>
+            <h3></h3>
+          </div>
+          <span class="risk-pill"></span>
+        </div>
+        <p class="control-question"></p>
+        <div class="control-grid">
+          <label>
+            狀態
+            <select class="status-select">
+              <option>未檢查</option>
+              <option>符合</option>
+              <option>部分符合</option>
+              <option>不符合</option>
+              <option>不適用</option>
+            </select>
+          </label>
+          <label>
+            證據
+            <input class="evidence-input" type="text" placeholder="文件、系統截圖、紀錄編號" />
+          </label>
+          <label>
+            責任人
+            <input class="owner-input" type="text" placeholder="例如：資安主管" />
+          </label>
+          <label>
+            目標完成日
+            <input class="due-input" type="date" />
+          </label>
+        </div>
+        <label>
+          改善說明
+          <textarea class="notes-input" rows="3" placeholder="記錄缺口、風險、改善動作或不適用理由"></textarea>
+        </label>
+      </article>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
