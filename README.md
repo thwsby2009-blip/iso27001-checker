@@ -1,6 +1,6 @@
 # ISO 27001 Checker
 
-一個可直接在瀏覽器開啟的 ISO/IEC 27001:2022 檢查工具。
+一個可部署到 Streamlit Community Cloud 的 ISO/IEC 27001:2022 檢查工具。
 
 ## 功能
 
@@ -13,7 +13,24 @@
 
 ## 使用方式
 
-直接開啟 `index.html`，或使用本機靜態伺服器：
+### Streamlit Cloud
+
+1. 到 Streamlit Community Cloud 建立新 app。
+2. 選擇這個 GitHub repository。
+3. Main file path 填入：
+
+```text
+streamlit_app.py
+```
+
+### 本機執行
+
+```bash
+pip install -r requirements.txt
+streamlit run streamlit_app.py
+```
+
+原本的純前端版本仍保留在 `index.html`。若只想開啟靜態版本，可以使用：
 
 ```bash
 python -m http.server 4173 --bind 127.0.0.1
